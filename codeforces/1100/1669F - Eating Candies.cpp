@@ -80,19 +80,20 @@ vector<int> sieve(int n) {
 void solve() {
     ll n; cin>>n;
     vll w(n); loop0(i,n) cin>>w[i];
-    map<ll,ll> p;
-    ll sum = w[0]; 
-    loop1(i,n-1){
-        p[sum] = i-1;
-        sum += w[i];
-    }
-    sum = 0;
-    ll c = 0, ans = 0;
-    for(int i=n-1;i>=0;i--){
-        c += 1;
-        sum += w[i];
-        if(p.find(sum) != p.end() && p[sum] < i){
-            ans = max(ans,c+p[sum]+1);
+    int l = 0 , r = n-1;
+    ll sumL = w[0] , sumR = w[n-1];
+    ll ans = 0;
+    while(l<r){
+        if(sumL==sumR){
+            ans = max(ans,(l+1)+(n-r));
+            l++; sumL += w[l];
+            r--; sumR += w[r];
+        }
+        else if(sumL<sumR){
+            l++; sumL += w[l];
+        }
+        else{
+            r--; sumR += w[r];
         }
     }
     cout<<ans<<'\n';
