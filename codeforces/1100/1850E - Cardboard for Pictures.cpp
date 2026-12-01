@@ -91,18 +91,32 @@ __int128 isqrt(__int128 val) {
     return res;
 }
 
+ll cal(vll &s,ll w,ll c){
+    ll a = 0 , n = s.size();
+    loop0(i,n){
+        a += (s[i]+2*w)*(s[i]+2*w);
+        if(a>c) break;
+    }
+    return a;
+}
+
 void solve() {
     ll n,c; cin>>n>>c;
     vll s(n); 
-    __int128 p = 0 , q = 0;
     loop0(i,n){
         cin>>s[i];
-        p += (__int128)s[i] * s[i];
-        q += s[i];
     }
-    ll nume = -4LL*q+isqrt((__int128)16*q*q-(__int128)4*4*n*p+(__int128)4*4*n*c);
-    ll deno = 8LL*n;
-    ll ans = nume/deno;
+    ll l = 1 , r = 5e8;
+    ll ans;
+    while(l<=r){
+        ll w = l + (r-l)/2;
+        ll cl = cal(s,w,c);
+        if(cl==c){
+            ans = w; break;
+        }
+        else if(cl>c) r = w - 1;
+        else l = w + 1;
+    }
     cout<<ans<<'\n';
 }
 
