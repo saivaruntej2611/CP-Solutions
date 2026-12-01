@@ -95,14 +95,17 @@ void solve() {
     ll best_l = b[0], best_r = b[0];
     loop1(i,m-1){
         if(b[i] != b[i-1]+1){
+            if (r-l > best_r-best_l){ 
+                best_l = l; best_r = r;
+            }
             l = b[i];
         }
         else{
             r = b[i];
-            if (r-l > best_r-best_l){ 
-                best_l = l; best_r = r;
-            }
         }
+    }
+    if (r-l > best_r-best_l){ 
+        best_l = l; best_r = r;
     }
     cout<<best_l<<" "<<best_r<<'\n';
 }
