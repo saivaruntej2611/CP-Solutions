@@ -92,7 +92,6 @@ void precompute(){
 
 void solve() {
     ll n; cin>>n;
-    precompute();
     if(ok[n]) YES();
     else NO();
 }
@@ -102,7 +101,7 @@ int main() {
     cin.tie(nullptr);
 
     int t = 1;
-    cin >> t;
+    cin >> t; precompute();
     while (t--) solve();
     return 0;
 }
