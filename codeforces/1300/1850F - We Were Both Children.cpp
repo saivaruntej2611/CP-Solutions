@@ -11,7 +11,7 @@ using vll = vector<ll>;
 const ll MOD = 998244353;
 const ll INF = 4e18;
 
-#define all(x) (x).begin(), (x).end()
+#define all(x) (x).begin()+1, (x).end()
 #define rall(x) (x).rbegin(), (x).rend()
 #define sz(x) static_cast<int>((x).size())
 #define pb push_back
@@ -77,30 +77,22 @@ vector<int> sieve(int n) {
     return primes;
 }
 
-void solve() {
+void solve(){
     ll n; cin>>n;
-    vll freq(n+1, 0);
+    vll freq(n+1,0);
     loop0(i,n){
         ll a; cin>>a;
-        if(a <= n) freq[a]++;
+        if(a<=n) freq[a]++;
     }
-    vll c(n+1, 0);
-    loop1(i,n){
-        for(ll j=1;j*j<=i;j++){
-            if(i%j==0){
-                c[i] += freq[j];
-                if(j == i/j) continue;
-                c[i] += freq[i/j];
-            }
+    vll c(n+1,0);
+    loop1(j,n){
+        if(freq[j]==0) continue;
+        for(int m=j;m<=n;m+=j){
+            c[m] += freq[j];
         }
     }
-    ll maxi = 0;
-    loop1(i,n){
-        maxi = max(maxi,c[i]);
-    }
-    cout<<maxi<<'\n';
+    cout<<*max_element(all(c))<<'\n';
 }
-
 
 int main() {
     ios::sync_with_stdio(false);
