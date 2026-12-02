@@ -77,16 +77,21 @@ vector<int> sieve(int n) {
     return primes;
 }
 
+ll n,a,b,c; 
+vll dp;
+
+ll f(ll len){
+    if(len==0) return 0;
+    if(len<0) return -1e9;
+    if(dp[len] != -1) return dp[len];
+    dp[len] = 1+max({f(len-a),f(len-b),f(len-c)});
+    return dp[len];
+}
+
 void solve() {
-    ll n,a,b,c; cin>>n>>a>>b>>c;
-    vll dp(n+1,-1);
-    dp[0] = 0;
-    loop1(i,n){
-        if(i>=a && dp[i-a] != -1) dp[i] = max(dp[i],dp[i-a]+1);
-        if(i>=b && dp[i-b] != -1) dp[i] = max(dp[i],dp[i-b]+1);
-        if(i>=c && dp[i-c] != -1) dp[i] = max(dp[i],dp[i-c]+1);
-    }
-    cout<<dp[n]<<'\n';
+    cin>>n>>a>>b>>c;
+    dp.assign(n+1,-1);
+    cout<<f(n)<<'\n';
 }
 
 int main() {
