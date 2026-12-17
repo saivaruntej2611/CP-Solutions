@@ -77,24 +77,33 @@ vector<int> sieve(int n) {
     return primes;
 }
 
-string s; 
-ll count_at_most(ll k){
-    if(k<0) return 0;
-    ll l = 0 , cnt1 = 0 , n = s.size() , total = 0;
-    for(ll r=0;r<n;r++){
-        if(s[r] == '1') cnt1++;
-        while(cnt1>k){
-            if(s[l]=='1') cnt1--;
-            l++;
-        }
-        total += (r-l+1);
-    }
-    return total;
-}
+// string s; 
+// ll count_at_most(ll k){
+//     if(k<0) return 0;
+//     ll l = 0 , cnt1 = 0 , n = s.size() , total = 0;
+//     for(ll r=0;r<n;r++){
+//         if(s[r] == '1') cnt1++;
+//         while(cnt1>k){
+//             if(s[l]=='1') cnt1--;
+//             l++;
+//         }
+//         total += (r-l+1);
+//     }
+//     return total;
+// }
 
 void solve() {
-    ll k; cin>>k>>s;
-    cout<<count_at_most(k)-count_at_most(k-1)<<'\n';
+    ll k; string s; cin>>k>>s;
+    //cout<<count_at_most(k)-count_at_most(k-1)<<'\n';
+    ll n = s.size();
+    vll freq(n+1,0); freq[0] = 1;
+    ll pref = 0 , ans = 0;
+    for(char c : s){
+        if(c =='1') pref++;
+        if(pref>=k) ans += freq[pref-k];
+        freq[pref]++;
+    }
+    cout<<ans<<'\n';
 }
 
 int main() {
