@@ -1,22 +1,22 @@
 class Solution {
 public:
     int countSquares(vector<vector<int>>& matrix) {
-        int m = matrix.size() , n = matrix[0].size();
-        vector<vector<int>> dp(m,vector<int>(n));
-        for(int j=0;j<n;j++) dp[0][j] = matrix[0][j];
-        for(int i=0;i<m;i++) dp[i][0] = matrix[i][0];
+        int m = matrix.size() ,  n = matrix[0].size();
+        vector<int>prev(n,0) , cur(n,0);
+        int sum = 0;
+        for(int j=0;j<n;j++){
+            prev[j] = matrix[0][j]; sum += matrix[0][j];
+        }
         for(int i=1;i<m;i++){
+            cur[0] = matrix[i][0];
+            sum += matrix[i][0];
             for(int j=1;j<n;j++){
-                if(matrix[i][j]==0) dp[i][j] = 0;
-                else dp[i][j] = min({dp[i-1][j],dp[i][j-1],dp[i-1][j-1]})+1;
+                if(matrix[i][j]==0) cur[j] = 0;
+                else cur[j] = min({prev[j],prev[j-1],cur[j-1]})+1;
+                sum += cur[j];
             }
+            prev = cur;
         }
-        int cnt = 0;
-        for(int i=0;i<m;i++){
-            for(int j=0;j<n;j++){
-                cnt += dp[i][j];
-            }
-        }
-        return cnt;
+        return sum;
     }
 };
