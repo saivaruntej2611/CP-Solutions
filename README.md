@@ -77,7 +77,8 @@ Solutions organized by difficulty level.
 
 | Difficulty | Solved |
 | --- | --- |
-| [Medium](./geeksforgeeks/Medium) | 2 |
+| [Easy](./geeksforgeeks/Easy) | 1 |
+| [Medium](./geeksforgeeks/Medium) | 1 |
 
 
 _Last updated: 2026-12-29_
